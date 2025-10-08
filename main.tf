@@ -1,6 +1,6 @@
 terraform {
   required_providers {
-    docker = {
+    redis = {
       source  = "kreuzwerker/docker"
       version = "~> 3.0.2"
     }
@@ -8,15 +8,6 @@ terraform {
 }
 
 provider "docker" {}
-
-resource "docker_image" "redis_server" {
-  name = "redis:tf-terraform"
-  build {
-    context    = path.root
-    dockerfile = "Dockerfile"
-  }
-}
-
 
 resource "docker_container" "redis_server" {
   name  = var.redis_container_name
@@ -26,3 +17,4 @@ resource "docker_container" "redis_server" {
     external = var.redis_external_port
   }
 }
+
